@@ -1,0 +1,80 @@
+<svg viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="720" fill="#F8FAFC"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A">ElderCare Connect &#8211; Lab 05 Microservice Architecture</text>
+  <text x="500" y="56" text-anchor="middle" font-size="13" fill="#475569">SIA Group 6 &#8211; Daily Check-In Logger Service &amp; Clinic Risk Queue Service</text>
+
+  <!-- Client / Postman -->
+  <rect x="400" y="80" width="200" height="60" rx="10" fill="#E0E7FF" stroke="#4338CA" stroke-width="2"/>
+  <text x="500" y="105" text-anchor="middle" font-size="15" font-weight="600" fill="#312E81">Client / Postman</text>
+  <text x="500" y="124" text-anchor="middle" font-size="11" fill="#4338CA">Integration test collection</text>
+
+  <!-- arrow to gateway -->
+  <line x1="500" y1="140" x2="500" y2="190" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- API Gateway -->
+  <rect x="370" y="192" width="260" height="70" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="500" y="220" text-anchor="middle" font-size="15" font-weight="700" fill="#1E3A8A">API Gateway</text>
+  <text x="500" y="238" text-anchor="middle" font-size="11" fill="#1E40AF">localhost:5000 &#8211; centralized routing</text>
+  <text x="500" y="253" text-anchor="middle" font-size="11" fill="#1E40AF">forwards Content-Type / Accept headers</text>
+
+  <!-- arrows down to services -->
+  <line x1="440" y1="262" x2="230" y2="330" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="560" y1="262" x2="770" y2="330" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Service A -->
+  <rect x="80" y="332" width="300" height="130" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  <text x="230" y="358" text-anchor="middle" font-size="15" font-weight="700" fill="#14532D">Service A</text>
+  <text x="230" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Daily Check-In Logger Service</text>
+  <text x="230" y="394" text-anchor="middle" font-size="11" fill="#166534">localhost:5001</text>
+  <text x="230" y="412" text-anchor="middle" font-size="10.5" fill="#166534">GET /health</text>
+  <text x="230" y="427" text-anchor="middle" font-size="10.5" fill="#166534">POST /api/checkins</text>
+  <text x="230" y="442" text-anchor="middle" font-size="10.5" fill="#166534">GET /api/checkins/{id}</text>
+  <text x="230" y="457" text-anchor="middle" font-size="10.5" fill="#166534">GET /api/patients/{id}/history</text>
+
+  <!-- Service B -->
+  <rect x="620" y="332" width="300" height="130" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  <text x="770" y="358" text-anchor="middle" font-size="15" font-weight="700" fill="#78350F">Service B</text>
+  <text x="770" y="376" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">Clinic Risk Queue Service</text>
+  <text x="770" y="394" text-anchor="middle" font-size="11" fill="#92400E">localhost:5002</text>
+  <text x="770" y="412" text-anchor="middle" font-size="10.5" fill="#92400E">GET /health</text>
+  <text x="770" y="427" text-anchor="middle" font-size="10.5" fill="#92400E">POST /api/risk-assessments</text>
+  <text x="770" y="442" text-anchor="middle" font-size="10.5" fill="#92400E">GET /api/clinic/queue</text>
+  <text x="770" y="457" text-anchor="middle" font-size="10.5" fill="#92400E">GET /api/risk-assessments/{id}</text>
+
+  <!-- Service-to-service arrow -->
+  <path d="M 620 380 C 500 300, 500 300, 380 380" fill="none" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="500" y="305" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B91C1C">GET /api/patients/{id}/history</text>
+  <text x="500" y="320" text-anchor="middle" font-size="10.5" fill="#B91C1C">Accept: application/json (REST, service-to-service)</text>
+
+  <!-- Databases -->
+  <ellipse cx="230" cy="510" rx="90" ry="24" fill="#BBF7D0" stroke="#15803D" stroke-width="2"/>
+  <text x="230" y="516" text-anchor="middle" font-size="11" fill="#14532D">Check-In DB (owned)</text>
+  <line x1="230" y1="462" x2="230" y2="486" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <ellipse cx="770" cy="510" rx="110" ry="24" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+  <text x="770" y="516" text-anchor="middle" font-size="11" fill="#78350F">Risk Assessment DB (owned)</text>
+  <line x1="770" y1="462" x2="770" y2="486" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- External API (mocked) -->
+  <rect x="670" y="555" width="220" height="60" rx="10" fill="#F3E8FF" stroke="#7E22CE" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="780" y="580" text-anchor="middle" font-size="12.5" font-weight="600" fill="#581C87">OpenWeatherMap API</text>
+  <text x="780" y="596" text-anchor="middle" font-size="10" fill="#6B21A8">(mocked for this lab &#8211; Sec. 11)</text>
+  <line x1="770" y1="534" x2="770" y2="555" stroke="#7E22CE" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <!-- Legend -->
+  <rect x="40" y="650" width="920" height="55" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="60" y="672" font-size="11" fill="#334155">Legend:</text>
+  <line x1="120" y1="668" x2="150" y2="668" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="158" y="672" font-size="10.5" fill="#334155">Gateway routing</text>
+  <line x1="280" y1="668" x2="310" y2="668" stroke="#B91C1C" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="318" y="672" font-size="10.5" fill="#334155">Service-to-service REST call (Part 8 integration)</text>
+  <line x1="640" y1="668" x2="670" y2="668" stroke="#7E22CE" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="678" y="672" font-size="10.5" fill="#334155">External API integration</text>
+  <text x="60" y="694" font-size="10" fill="#64748B">Each service owns and persists only its own data, consistent with Section 9 of the ElderCare Connect project proposal.</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "checkInId": 1001,
+  "patientId": "P-2001",
+  "caregiverName": "Liza Fernandez",
+  "systolicBP": 148,
+  "diastolicBP": 95,
+  "temperatureC": 38.4,
+  "mobilityNotes": "Mobility restricted, uses walker",
+  "medicationTaken": true,
+  "timestamp": "2026-08-31T05:17:54.669345+00:00"
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<riskAssessment>
+  <assessmentId>9001</assessmentId>
+  <patientId>P-2001</patientId>
+  <zipCode>1100</zipCode>
+  <vitalsRiskScore>70</vitalsRiskScore>
+  <weatherRiskScore>30</weatherRiskScore>
+  <totalRiskScore>100</totalRiskScore>
+  <riskLevel>CRITICAL</riskLevel>
+  <weatherCondition>Heatwave Advisory</weatherCondition>
+  <triageStatus>PENDING</triageStatus>
+  <sourceCheckInId>1001</sourceCheckInId>
+  <createdAt>2026-08-31T05:18:00.049029+00:00</createdAt>
+</riskAssessment>

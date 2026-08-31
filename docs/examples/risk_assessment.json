@@ -1,0 +1,13 @@
+{
+  "assessmentId": 9001,
+  "patientId": "P-2001",
+  "zipCode": "1100",
+  "vitalsRiskScore": 70,
+  "weatherRiskScore": 30,
+  "totalRiskScore": 100,
+  "riskLevel": "CRITICAL",
+  "weatherCondition": "Heatwave Advisory",
+  "triageStatus": "PENDING",
+  "sourceCheckInId": 1001,
+  "createdAt": "2026-08-31T05:18:00.049029+00:00"
+}

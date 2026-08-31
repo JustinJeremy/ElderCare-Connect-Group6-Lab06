@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkin>
+  <checkInId>1001</checkInId>
+  <patientId>P-2001</patientId>
+  <caregiverName>Liza Fernandez</caregiverName>
+  <systolicBP>148</systolicBP>
+  <diastolicBP>95</diastolicBP>
+  <temperatureC>38.4</temperatureC>
+  <mobilityNotes>Mobility restricted, uses walker</mobilityNotes>
+  <medicationTaken>true</medicationTaken>
+  <timestamp>2026-08-31T05:17:54.669345+00:00</timestamp>
+</checkin>

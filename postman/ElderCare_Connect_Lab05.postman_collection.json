@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "ElderCare Connect - Lab 05 Microservices Integration",
+    "description": "SIA Group 6 - Postman collection demonstrating REST, JSON/XML serialization, content negotiation, service-to-service integration, and error handling for the Daily Check-In Logger Service and Clinic Risk Queue Service, routed through the ElderCare Connect API Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:5000" },
+    { "key": "serviceAUrl", "value": "http://localhost:5001" },
+    { "key": "serviceBUrl", "value": "http://localhost:5002" }
+  ],
+  "item": [
+    {
+      "name": "01 - Patient Service (Daily Check-In Logger) Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{serviceAUrl}}/health", "host": ["{{serviceAUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "02 - Appointment Service (Clinic Risk Queue) Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{serviceBUrl}}/health", "host": ["{{serviceBUrl}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "05 - Create Check-In - JSON",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"P-2001\",\n  \"caregiverName\": \"Liza Fernandez\",\n  \"systolicBP\": 148,\n  \"diastolicBP\": 95,\n  \"temperatureC\": 38.4,\n  \"mobilityNotes\": \"Mobility restricted, uses walker\",\n  \"medicationTaken\": true\n}"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "06 - Create Check-In - XML",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/xml" }],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<checkin>\n  <patientId>P-2003</patientId>\n  <caregiverName>Ana Reyes</caregiverName>\n  <systolicBP>152</systolicBP>\n  <diastolicBP>98</diastolicBP>\n  <temperatureC>38.9</temperatureC>\n  <mobilityNotes>Mobility restricted</mobilityNotes>\n  <medicationTaken>false</medicationTaken>\n</checkin>"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "03 - Get Check-In - JSON",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{gatewayUrl}}/api/checkins/1001", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins", "1001"] }
+      }
+    },
+    {
+      "name": "04 - Get Check-In - XML",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/xml" }],
+        "url": { "raw": "{{gatewayUrl}}/api/checkins/1001", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins", "1001"] }
+      }
+    },
+    {
+      "name": "07 - Missing Required Field",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"P-3001\"\n}"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "08 - Malformed JSON",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ patientId: \"P-3001\", }"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "09 - Malformed XML",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/xml" }],
+        "body": {
+          "mode": "raw",
+          "raw": "<checkin><patientId>P-3001</checkin>"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "10 - Check-In Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{gatewayUrl}}/api/checkins/99999", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins", "99999"] }
+      }
+    },
+    {
+      "name": "11 - Unsupported Media Type",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "text/plain" }],
+        "body": {
+          "mode": "raw",
+          "raw": "hello world"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "12 - Create Risk Assessment - Integrated Transaction (Service B calls Service A)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"P-2001\",\n  \"zipCode\": \"1100\"\n}"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/risk-assessments", "host": ["{{gatewayUrl}}"], "path": ["api", "risk-assessments"] }
+      }
+    },
+    {
+      "name": "13 - Failed Service-to-Service Request (Service A unreachable -> 503)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"P-2002\",\n  \"zipCode\": \"1000\"\n}"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/risk-assessments", "host": ["{{gatewayUrl}}"], "path": ["api", "risk-assessments"] },
+        "description": "Stop the Daily Check-In Logger Service (Service A) before sending this request to observe the Clinic Risk Queue Service correctly return 503 DEPENDENT_SERVICE_UNAVAILABLE instead of crashing."
+      }
+    },
+    {
+      "name": "Extra - Get Clinic Risk Queue - JSON",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{gatewayUrl}}/api/clinic/queue", "host": ["{{gatewayUrl}}"], "path": ["api", "clinic", "queue"] }
+      }
+    },
+    {
+      "name": "Extra - Get Clinic Risk Queue - XML",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/xml" }],
+        "url": { "raw": "{{gatewayUrl}}/api/clinic/queue", "host": ["{{gatewayUrl}}"], "path": ["api", "clinic", "queue"] }
+      }
+    },
+    {
+      "name": "Extra - Duplicate Check-In (409 Conflict)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientId\": \"P-2001\",\n  \"caregiverName\": \"Liza Fernandez\",\n  \"systolicBP\": 130,\n  \"diastolicBP\": 85,\n  \"temperatureC\": 37.0\n}"
+        },
+        "url": { "raw": "{{gatewayUrl}}/api/checkins", "host": ["{{gatewayUrl}}"], "path": ["api", "checkins"] }
+      }
+    },
+    {
+      "name": "Extra - Gateway Aggregate Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{gatewayUrl}}/health", "host": ["{{gatewayUrl}}"], "path": ["health"] }
+      }
+    }
+  ]
+}
